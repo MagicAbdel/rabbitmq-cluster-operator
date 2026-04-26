@@ -1,0 +1,29 @@
+RabbitMQ Cluster Operator has been deployed!
+
+  Release name : {{ .Release.Name }}
+  Namespace    : {{ include "rabbitmq-cluster-operator.namespace" . }}
+  Image        : {{ include "rabbitmq-cluster-operator.image" . }}
+  ServiceAccount: {{ include "rabbitmq-cluster-operator.serviceAccountName" . }}
+
+{{- if .Values.metricsService.enabled }}
+
+Metrics service is exposed on port {{ .Values.metricsService.port }} inside the cluster:
+
+  kubectl port-forward -n {{ include "rabbitmq-cluster-operator.namespace" . }} \
+    svc/rabbitmq-cluster-operator-metrics-service {{ .Values.metricsService.port }}:{{ .Values.metricsService.port }}
+{{- end }}
+
+To create a RabbitMQ cluster, apply a RabbitmqCluster resource:
+
+  kubectl apply -f - <<EOF
+  apiVersion: rabbitmq.com/v1beta1
+  kind: RabbitmqCluster
+  metadata:
+    name: my-rabbitmq
+    namespace: default
+  spec:
+    replicas: 3
+  EOF
+
+For full documentation see:
+  https://www.rabbitmq.com/kubernetes/operator/using-operator

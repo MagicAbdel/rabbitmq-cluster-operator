@@ -1,0 +1,106 @@
+# -- Number of replicas for the operator Deployment.
+replicaCount: 1
+
+image:
+  # -- Operator container image repository.
+  repository: ghcr.io/rabbitmq/cluster-operator
+  # -- Image tag. Defaults to the chart appVersion.
+  tag: ""
+  # -- Image pull policy.
+  pullPolicy: IfNotPresent
+
+# -- List of image pull secrets to attach to the operator Pod.
+# @example
+# imagePullSecrets:
+#   - name: my-registry-secret
+imagePullSecrets: []
+
+# -- Namespace in which the operator is deployed.
+# A Namespace resource is created with this name unless createNamespace is false.
+namespace: rabbitmq-system
+
+# -- Whether to create the namespace resource.
+createNamespace: true
+
+serviceAccount:
+  # -- Whether to create a ServiceAccount for the operator.
+  # When false, a pre-existing ServiceAccount must be referenced via serviceAccount.name.
+  create: true
+  # -- Name of the ServiceAccount to use.
+  # If create is true and name is empty, the chart's fullname is used.
+  name: rabbitmq-cluster-operator
+  # -- Annotations to add to the ServiceAccount.
+  annotations: {}
+  # -- Whether to automount the ServiceAccount token into the operator Pod.
+  # Explicit false is recommended for security hardening.
+  automountServiceAccountToken: null
+
+# -- Security context applied at the Pod level (podSecurityContext).
+# Merges with, and takes precedence over, the chart defaults when non-empty.
+# @default -- see values.yaml
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+# -- Security context applied to the operator container (securityContext).
+# Merges with, and takes precedence over, the chart defaults when non-empty.
+# @default -- see values.yaml
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 500Mi
+  requests:
+    cpu: 200m
+    memory: 500Mi
+
+# -- Additional environment variables to inject into the operator container.
+extraEnv: []
+
+# -- Additional volumes to add to the operator Pod.
+extraVolumes: []
+
+# -- Additional volume mounts to add to the operator container.
+extraVolumeMounts: []
+
+# -- Node selector for the operator Pod.
+nodeSelector: {}
+
+# -- Tolerations for the operator Pod.
+tolerations: []
+
+# -- Affinity rules for the operator Pod.
+affinity: {}
+
+# -- Annotations to add to the operator Deployment.
+deploymentAnnotations: {}
+
+# -- Annotations to add to the operator Pod.
+podAnnotations: {}
+
+# -- Additional labels to add to all resources created by this chart.
+commonLabels: {}
+
+# -- Termination grace period in seconds for the operator Pod.
+terminationGracePeriodSeconds: 10
+
+# -- Whether to create RBAC resources (Role, ClusterRole, RoleBinding, ClusterRoleBinding).
+rbac:
+  create: true
+
+# -- Metrics service configuration.
+metricsService:
+  # -- Whether to create the metrics Service.
+  enabled: true
+  port: 8080
+  # -- Annotations to add to the metrics Service.
+  annotations: {}

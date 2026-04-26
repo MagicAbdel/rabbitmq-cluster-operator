@@ -1,0 +1,15 @@
+apiVersion: v2
+name: rabbitmq-cluster-operator
+description: A Helm chart for the RabbitMQ Cluster Operator
+type: application
+version: 0.1.0
+appVersion: "2.20.1"
+keywords:
+  - rabbitmq
+  - operator
+  - messaging
+sources:
+  - https://github.com/rabbitmq/cluster-operator
+maintainers:
+  - name: RabbitMQ Team
+    url: https://www.rabbitmq.com
